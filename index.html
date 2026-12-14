@@ -3,24 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blueprint AI Studio — More booked jobs from the ads you're already paying for.</title>
+  <title>Blueprint AI Studio — More booked jobs for Orange County trades.</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#1D4ED8">
-  <meta name="description" content="We find where your ads are losing you jobs: slow callbacks, missed calls, and a weak landing page. Built for Orange County HVAC, roofing, plumbing and garage door companies.">
+  <meta name="description" content="Booked jobs for Orange County HVAC, roofing, plumbing, and garage door companies. Discovery, training, and systems for calls, quotes, follow-ups, and reviews.">
 
   <!--
     NICHE SWAP — edit only the NICHE const below. The page fills every
-    data-bind spot from it (hero, offers, FAQ, title, and description).
+    data-bind spot from it.
 
-    Default: niche 'HVAC, roofing, plumbing and garage door companies', jobs 'jobs' (a plural noun).
+    Default: niche 'HVAC, roofing, plumbing and garage door companies', jobs 'jobs'.
     Example: niche: 'HVAC companies', jobs: 'installs'
 
-    Singular copy such as "cost per booked job" uses NICHE.job when set,
-    otherwise it drops a trailing "s" (jobs → job, installs → install).
-    The words inside each data-bind span are the no-JS fallback; keep them
-    in sync with the const if you care about browsers with JavaScript off.
+    Singular copy uses NICHE.job when set, otherwise it drops a trailing "s".
+    The words inside each data-bind span are the no-JS fallback.
   -->
   <script>
     const NICHE = {
@@ -30,1136 +28,510 @@
   </script>
 
   <style>
-    /* ===== RESET & BASE ===== */
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --bg-primary: #F8FAFC;
-      --bg-secondary: #F1F5F9;
-      --bg-card: #ffffff;
-      --bg-card-hover: #ffffff;
-      --text-primary: #1C1917;
-      --text-secondary: #475569;
+      --bg: #F8FAFC;
+      --card: #ffffff;
+      --text: #1C1917;
+      --muted: #475569;
       --heading: #1E2A44;
       --accent: #2563EB;
-      --accent-ink: #1D4ED8;
-      --accent-glow: rgba(37, 99, 235, 0.22);
       --accent-dark: #1D4ED8;
-      --on-accent: #ffffff;
+      --accent-hover: #1E40AF;
       --tint: #EFF6FF;
       --border: #E2E8F0;
-      --border-hover: rgba(29, 78, 216, 0.45);
       --shadow: 0 10px 28px rgba(30, 42, 68, 0.07);
       --radius: 18px;
-      --radius-sm: 12px;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
     }
 
-    @font-face {
-      font-family: 'Inter';
-      src: local('Inter');
-    }
+    @font-face { font-family: 'Inter'; src: local('Inter'); }
 
-    html {
-      scroll-behavior: smooth;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
     body {
       font-family: var(--font);
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
       overflow-x: hidden;
     }
-
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
 
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
 
-    /* ===== NAVBAR ===== */
+    h1, h2, h3 { color: var(--heading); letter-spacing: -0.03em; }
+
     nav {
       position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
+      top: 0; left: 0; right: 0;
       z-index: 100;
-      padding: 16px 0;
-      transition: background 0.3s, backdrop-filter 0.3s, box-shadow 0.3s;
+      padding: 14px 0;
+      transition: background 0.3s, box-shadow 0.3s;
     }
-
     nav.scrolled {
-      background: rgba(248, 250, 252, 0.92);
-      backdrop-filter: blur(20px) saturate(1.4);
-      -webkit-backdrop-filter: blur(20px) saturate(1.4);
-      box-shadow: 0 1px 0 var(--border), 0 8px 24px rgba(30, 42, 68, 0.05);
+      background: rgba(248, 250, 252, 0.94);
+      backdrop-filter: blur(16px);
+      box-shadow: 0 1px 0 var(--border);
     }
-
-    nav .container {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .logo {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--heading);
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; color: var(--heading); letter-spacing: -0.02em;
     }
-
     .logo-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--accent-dark);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-      color: #fff;
+      width: 32px; height: 32px; border-radius: 8px;
+      background: var(--accent-dark); color: #fff;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-      list-style: none;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 0.875rem;
-      color: var(--text-secondary);
-      transition: color 0.2s;
-      font-weight: 500;
-    }
-
-    .nav-links a:hover { color: var(--text-primary); }
-
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
     .nav-cta {
-      background: var(--accent-dark);
-      color: var(--on-accent) !important;
-      padding: 8px 20px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.875rem;
-      transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+      background: var(--accent-dark); color: #fff !important;
+      padding: 8px 16px; border-radius: 8px; font-weight: 600;
     }
-
-    .nav-cta:hover {
-      background: #1E40AF;
-      transform: translateY(-1px);
-      box-shadow: 0 4px 20px var(--accent-glow);
-    }
-
+    .nav-cta:hover { background: var(--accent-hover); }
     .mobile-toggle {
-      display: none;
-      background: none;
-      border: none;
-      color: var(--text-primary);
-      font-size: 1.5rem;
-      cursor: pointer;
-      padding: 4px;
-    }
-
-    /* ===== HERO ===== */
-    .hero {
-      min-height: auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      padding: 112px 24px 48px;
-      overflow: hidden;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(37, 99, 235, 0.12) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 20% 80%, rgba(30, 42, 68, 0.05) 0%, transparent 50%),
-        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(37, 99, 235, 0.07) 0%, transparent 50%);
-      animation: heroPulse 8s ease-in-out infinite alternate;
-    }
-
-    @keyframes heroPulse {
-      0% { opacity: 0.7; transform: scale(1); }
-      100% { opacity: 1; transform: scale(1.05); }
-    }
-
-    .hero-grid {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(30, 42, 68, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(30, 42, 68, 0.045) 1px, transparent 1px);
-      background-size: 60px 60px;
-      mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 20%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 20%, transparent 70%);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 920px;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: flex-start;
-      justify-content: center;
-      gap: 8px;
-      max-width: 100%;
-      background: var(--tint);
-      border: 1px solid rgba(29, 78, 216, 0.22);
-      padding: 8px 16px;
-      border-radius: 18px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: var(--accent-ink);
-      margin-bottom: 32px;
-      letter-spacing: 0.02em;
-      line-height: 1.45;
-      text-align: left;
-    }
-
-    .hero-badge-text {
-      min-width: 0;
-      text-wrap: pretty;
-    }
-
-    .hero-badge::before {
-      content: '';
-      width: 6px;
-      height: 6px;
-      margin-top: 0.45em;
-      flex-shrink: 0;
-      background: var(--accent);
-      border-radius: 50%;
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
-      50% { opacity: 0.7; box-shadow: 0 0 0 6px transparent; }
-    }
-
-    h1, h2, h3 {
-      color: var(--heading);
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 5.4vw, 4.15rem);
-      font-weight: 800;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      margin-bottom: 24px;
-    }
-
-    .hero-sub {
-      font-size: clamp(1.05rem, 2vw, 1.25rem);
-      color: var(--text-secondary);
-      max-width: 760px;
-      margin: 0 auto 48px;
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      flex-wrap: wrap;
+      display: none; background: none; border: none;
+      color: var(--heading); font-size: 1.5rem; cursor: pointer;
     }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 14px 32px;
-      border-radius: var(--radius-sm);
-      font-weight: 600;
-      font-size: 1rem;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: pointer;
-      border: none;
-      font-family: var(--font);
-      text-align: center;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 22px; border-radius: 12px;
+      background: var(--accent-dark); color: #fff;
+      font-weight: 600; font-size: 0.95rem; font-family: inherit;
+      border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
     }
+    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-    .btn-primary {
-      background: var(--accent-dark);
-      color: var(--on-accent);
-      box-shadow: 0 0 0 0 var(--accent-glow);
-    }
-
-    .btn-primary:hover {
-      background: #1E40AF;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 30px var(--accent-glow);
-    }
-
-    .btn-secondary {
-      background: var(--bg-card);
-      color: var(--text-primary);
-      border: 1px solid var(--border);
-    }
-
-    .btn-secondary:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-2px);
-    }
-
-    /* ===== SECTIONS ===== */
-    section {
-      padding: 56px 0;
-      position: relative;
-    }
-
-    .section-label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-ink);
-      margin-bottom: 16px;
-    }
+    section { padding: 64px 0; position: relative; }
 
     .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 16px;
-      line-height: 1.15;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700; line-height: 1.15; margin-bottom: 8px;
     }
-
-    .section-desc {
-      font-size: 1.1rem;
-      color: var(--text-secondary);
-      max-width: 560px;
-      line-height: 1.7;
+    .section-lead {
+      color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 1.05rem;
     }
+    .section-head { text-align: center; margin-bottom: 32px; }
 
-    .section-header {
-      text-align: center;
-      margin-bottom: 28px;
+    /* HERO */
+    .hero { padding: 112px 0 56px; }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px; align-items: center;
     }
-
-    .section-header .section-desc {
-      margin: 0 auto;
-    }
-
-    /* ===== OFFERS ===== */
-    .services {
-      background: #ffffff;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      align-items: stretch;
-    }
-
-    .service-card.featured {
-      border-color: rgba(37, 99, 235, 0.45);
-      position: relative;
-    }
-
-    .service-card.featured::after {
-      content: '';
-      position: absolute;
-      inset: -1px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, var(--tint), transparent 60%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .service-card.featured > * {
-      position: relative;
-      z-index: 1;
-    }
-
-    .service-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 40px 32px;
-      box-shadow: var(--shadow);
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .offer-card {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .service-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      opacity: 0;
-      transition: opacity 0.35s;
-    }
-
-    .service-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(30, 42, 68, 0.12);
-    }
-
-    .service-card:hover::before { opacity: 1; }
-
-    .service-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 14px;
-      padding: 12px 24px 12px 16px;
-      border-radius: 50px;
-      background: linear-gradient(135deg, var(--tint), rgba(30, 42, 68, 0.04));
-      border: 1px solid rgba(37, 99, 235, 0.22);
-      margin-bottom: 20px;
-      transition: all 0.4s ease;
-      position: relative;
-      overflow: hidden;
-      align-self: flex-start;
-    }
-
-    .service-badge::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(135deg, var(--tint), transparent 60%);
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    .service-card:hover .service-badge {
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.16);
-      border-color: rgba(37, 99, 235, 0.4);
-      transform: translateY(-1px);
-    }
-
-    .service-card:hover .service-badge::before {
-      opacity: 1;
-    }
-
-    .service-badge-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .service-badge-icon svg {
-      width: 33px;
-      height: 33px;
-      stroke: var(--accent);
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: none;
-    }
-
-    .service-badge-name {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--heading);
-      letter-spacing: -0.02em;
-      position: relative;
-      z-index: 1;
-    }
-
-    .service-card p {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      margin-bottom: 20px;
-    }
-
-    .service-card p.offer-price {
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-      line-height: 1.1;
-      margin-bottom: 16px;
-    }
-
-    .service-card p.offer-price span {
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--accent-ink);
-      letter-spacing: 0;
-      margin-left: 4px;
-    }
-
-    .offer-headline {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--heading);
-      line-height: 1.35;
-      margin: 0 0 10px;
-    }
-
-    .offer-actions {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      margin-top: auto;
-    }
-
-    .link-secondary {
-      color: var(--accent-ink);
-      font-weight: 600;
-      font-size: 0.9rem;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    .link-secondary:hover { color: var(--text-primary); }
-
-    .offer-actions .btn {
-      width: 100%;
-    }
-
-    .offer-points {
-      list-style: none;
-      margin: 0 0 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .offer-points li {
-      position: relative;
-      padding-left: 16px;
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      line-height: 1.45;
-    }
-
-    .offer-points li::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0.55em;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* ===== FOUNDING OFFER ===== */
-    .founding {
-      padding: 0;
-    }
-
-    .founding-band {
-      background: var(--tint);
-      border-top: 1px solid rgba(37, 99, 235, 0.22);
-      border-bottom: 1px solid rgba(37, 99, 235, 0.22);
-      padding: 40px 0;
-      text-align: center;
-    }
-
-    .founding-title {
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent-ink);
-      margin-bottom: 10px;
-    }
-
-    .founding-copy {
-      font-size: clamp(1.15rem, 2vw, 1.4rem);
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      line-height: 1.45;
-      max-width: 760px;
-      margin: 0 auto;
-      color: var(--heading);
-    }
-
-    /* ===== FAQ ===== */
-    .faq {
-      background: #ffffff;
-    }
-
-    .faq-list {
-      max-width: 760px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 32px;
-      box-shadow: var(--shadow);
-    }
-
-    .faq-item h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 8px;
-    }
-
-    .faq-item p {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-
-    /* ===== CTA ===== */
-    .cta-section {
-      text-align: center;
-      position: relative;
-    }
-
-    .cta-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 56px 40px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .cta-box::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse 60% 60% at 50% 100%, var(--tint) 0%, transparent 60%);
-      pointer-events: none;
-    }
-
-    .cta-section h2 {
-      font-size: clamp(1.8rem, 4vw, 2.8rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      margin-bottom: 36px;
-      position: relative;
-    }
-
-    .cta-box .btn {
-      position: relative;
-    }
-
-    /* ===== FOOTER ===== */
-    footer {
-      padding: 40px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .footer-copy {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 24px;
-      list-style: none;
-    }
-
-    .footer-links a {
-      color: var(--text-secondary);
-      font-size: 0.85rem;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--text-primary); }
-
-    /* ===== TRADES ===== */
-    .trades {
-      background: #ffffff;
-      padding: 48px 0;
-    }
-
-    .trades-title {
-      text-align: center;
-      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 24px;
-    }
-
-    .trades-grid {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .trade-card {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px 20px 24px;
-      box-shadow: var(--shadow);
-      transition: background 0.3s, border-color 0.3s, transform 0.3s, box-shadow 0.3s;
-    }
-
-    .trade-card:hover {
-      background: var(--bg-card-hover);
-      border-color: var(--border-hover);
-      transform: translateY(-3px);
-      box-shadow: 0 16px 36px rgba(30, 42, 68, 0.1);
-    }
-
-    .trade-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      background: var(--tint);
-      border: 1px solid rgba(29, 78, 216, 0.22);
-      color: var(--accent-ink);
-    }
-
-    .trade-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .trade-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .trade-card p {
-      color: var(--text-secondary);
-      font-size: 0.9rem;
-      line-height: 1.55;
-    }
-
-    .trade-card p.trade-system {
+    .eyebrow {
       display: inline-block;
-      margin-top: 12px;
-      margin-bottom: 0;
-      padding: 4px 10px;
-      font-size: 0.72rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+      max-width: 100%;
+      background: var(--tint); color: var(--accent-dark);
+      border: 1px solid rgba(29, 78, 216, 0.18);
+      border-radius: 16px; padding: 6px 12px;
+      font-size: 0.8rem; font-weight: 600; line-height: 1.4; margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      margin-right: 8px;
+      vertical-align: 1px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      font-weight: 800; line-height: 1.08; margin-bottom: 14px;
+    }
+    .hero-sub { color: var(--muted); font-size: 1.08rem; max-width: 460px; margin-bottom: 24px; }
+
+    .phone {
+      width: min(280px, 100%);
+      margin-left: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 14px 14px 18px;
+    }
+    .phone-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.72rem; font-weight: 700; color: var(--heading);
+      padding: 4px 6px 12px;
+    }
+    .phone-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
+    .thread { display: flex; flex-direction: column; gap: 8px; }
+    .msg {
+      max-width: 88%;
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-size: 0.78rem;
       line-height: 1.35;
-      color: var(--accent-ink);
+    }
+    .msg.in { background: #F1F5F9; color: var(--heading); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.out { background: var(--accent-dark); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .msg.booked { background: var(--tint); color: var(--heading); border: 1px solid rgba(29, 78, 216, 0.25); align-self: stretch; max-width: 100%; }
+    .msg strong { display: block; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; color: var(--accent-dark); }
+    .missed {
+      display: flex; align-items: center; gap: 8px;
+      background: #FEF2F2; color: #991B1B;
+      border-radius: 12px; padding: 8px 10px; font-size: 0.75rem; font-weight: 600;
+    }
+
+    /* OFFERS */
+    .offers { background: #fff; }
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .offer {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 18px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .offer h3 { font-size: 1.2rem; font-weight: 700; }
+    .offer p { color: var(--muted); font-size: 0.95rem; }
+    .fine { font-size: 0.78rem !important; color: var(--muted); }
+    .outcome {
+      margin-top: auto;
       background: var(--tint);
-      border: 1px solid rgba(29, 78, 216, 0.22);
-      border-radius: 999px;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--heading) !important;
+      font-size: 0.9rem !important;
     }
-
-    .offers-intro .section-desc {
-      max-width: 680px;
+    .outcome span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
     }
+    .offer .btn { width: 100%; }
 
-    /* ===== PATH ===== */
-    .path {
-      background: #EFF6FF;
-      padding: 48px 0 56px;
+    .mini {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      min-height: 112px;
     }
-
-    .path-header {
-      text-align: center;
-      margin-bottom: 32px;
+    .rank { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .rank li {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 8px; font-size: 0.75rem; font-weight: 600; color: var(--heading);
     }
+    .rank b {
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent-dark); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.68rem; flex-shrink: 0;
+    }
+    .lesson {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+    }
+    .lesson p { font-size: 0.75rem; color: var(--heading); margin: 0 0 6px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chips span {
+      background: var(--tint); color: var(--accent-dark);
+      border-radius: 999px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700;
+    }
+    .sys-row { display: flex; flex-direction: column; gap: 6px; }
+    .sys-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px;
+      padding: 7px 8px; font-size: 0.72rem; color: var(--heading);
+    }
+    .sys-card em { font-style: normal; color: var(--accent); font-weight: 700; }
 
+    /* PATH */
+    .path { background: var(--tint); padding: 48px 0 56px; }
+    .path-header { text-align: center; margin-bottom: 28px; }
     .path-title {
       font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 8px;
+      font-weight: 700; line-height: 1.2; margin-bottom: 8px;
     }
-
-    .path-lead {
-      color: var(--text-secondary);
-      font-size: 1.05rem;
-      line-height: 1.5;
-      max-width: 640px;
-      margin: 0 auto;
-    }
-
+    .path-lead { color: var(--muted); max-width: 640px; margin: 0 auto; }
     .path-stage {
       display: grid;
       grid-template-columns: minmax(0, 520px) minmax(180px, 250px);
       grid-template-rows: repeat(5, 56px);
-      column-gap: 22px;
-      row-gap: 8px;
+      column-gap: 22px; row-gap: 8px;
       justify-content: center;
       max-width: 800px;
       margin: 8px auto 0;
       padding-bottom: 20px;
     }
-
-    .path-shape {
-      grid-column: 1;
-      grid-row: 1 / -1;
-      position: relative;
-    }
-
-    .path-mark {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
+    .path-shape { grid-column: 1; grid-row: 1 / -1; position: relative; }
+    .path-mark { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
     .path-names {
-      list-style: none;
-      position: relative;
-      z-index: 1;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-rows: repeat(5, 56px);
-      gap: 8px;
+      list-style: none; position: relative; z-index: 1; height: 100%;
+      margin: 0; padding: 0;
+      display: grid; grid-template-rows: repeat(5, 56px); gap: 8px;
     }
-
     .path-names li {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: -0.02em;
-      color: #1E2A44;
-      line-height: 1;
-      text-align: center;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
+      color: var(--heading); line-height: 1;
     }
-
     .path-names li:nth-child(4),
-    .path-names li:nth-child(5) {
-      color: #fff;
-    }
-
+    .path-names li:nth-child(5) { color: #fff; }
     .path-drops {
-      grid-column: 2;
-      grid-row: 1 / span 4;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-rows: repeat(4, 56px);
-      gap: 8px;
-      min-width: 0;
+      grid-column: 2; grid-row: 1 / span 4;
+      list-style: none; margin: 0; padding: 0;
+      display: grid; grid-template-rows: repeat(4, 56px); gap: 8px; min-width: 0;
     }
-
     .path-drop {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin: 0;
-      font-weight: 700;
-      font-size: 0.95rem;
-      letter-spacing: -0.02em;
-      color: #1E2A44;
-      line-height: 1.2;
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em;
+      color: var(--heading); line-height: 1.2;
     }
-
-    .path-arrow {
-      width: 22px;
-      height: 12px;
-      flex-shrink: 0;
-    }
-
+    .path-arrow { width: 22px; height: 12px; flex-shrink: 0; }
     .path-drop-follow {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      gap: 8px;
-      padding-top: 16px;
+      flex-direction: column; align-items: stretch; justify-content: flex-start;
+      gap: 8px; padding-top: 16px;
     }
-
-    .path-drop-line {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .path-drop-line { display: flex; align-items: center; gap: 8px; }
     .path-aside {
-      position: relative;
-      margin: 0;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      font-weight: 500;
-      line-height: 1.4;
-      color: var(--text-secondary);
-      background: #fff;
-      border: 1px solid rgba(29, 78, 216, 0.28);
-      box-shadow: var(--shadow);
-      border-radius: 12px;
+      position: relative; margin: 0; padding: 10px 12px;
+      font-size: 0.82rem; font-weight: 500; line-height: 1.4; color: var(--muted);
+      background: #fff; border: 1px solid rgba(29, 78, 216, 0.28);
+      box-shadow: var(--shadow); border-radius: 12px;
     }
-
     .path-aside::before {
-      content: '';
-      position: absolute;
-      left: -6px;
-      top: 12px;
-      width: 10px;
-      height: 10px;
-      background: #fff;
+      content: ''; position: absolute; left: -6px; top: 12px;
+      width: 10px; height: 10px; background: #fff;
       border-left: 1px solid rgba(29, 78, 216, 0.28);
       border-bottom: 1px solid rgba(29, 78, 216, 0.28);
       transform: rotate(45deg);
     }
+    .path-cta { display: flex; width: fit-content; margin: 8px auto 0; }
 
-    .path-cta {
-      display: flex;
-      width: fit-content;
-      margin: 8px auto 0;
+    /* TIMELINE */
+    .days {
+      list-style: none;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+      position: relative;
+    }
+    .days::before {
+      content: '';
+      position: absolute; top: 36px; left: 8%; right: 8%;
+      height: 2px; background: #BFDBFE;
+    }
+    .day {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 18px 16px 20px; box-shadow: var(--shadow); position: relative;
+    }
+    .day-mark {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent-dark); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 700; margin-bottom: 12px;
+      position: relative; z-index: 1;
+    }
+    .day h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .day p { color: var(--muted); font-size: 0.9rem; }
+    .when {
+      display: block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 4px;
     }
 
-    /* ===== SCROLL ANIMATIONS ===== */
-    .reveal {
-      opacity: 0;
-      transform: translateY(32px);
-      transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    /* CASES */
+    .cases { background: var(--bg); }
+    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .case {
+      background: #fff; border: 1px dashed rgba(29, 78, 216, 0.45);
+      border-radius: var(--radius); padding: 20px;
+      display: flex; flex-direction: column; gap: 16px; min-height: 210px;
+    }
+    .case-kicker {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent-dark);
+    }
+    .case-line { color: var(--heading); font-weight: 600; font-size: 1rem; }
+    .case-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
+    .case-nums div {
+      background: var(--bg); border-radius: 12px; padding: 10px;
+    }
+    .case-nums strong {
+      display: block; font-size: 1.35rem; color: var(--border); letter-spacing: -0.03em;
+    }
+    .case-nums span { font-size: 0.75rem; color: var(--muted); }
+
+    /* FAQ */
+    .faq { background: #fff; }
+    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .faq-item p { color: var(--muted); font-size: 0.95rem; }
+    .trust {
+      text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 22px;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    /* CLOSE */
+    .close { background: var(--tint); text-align: center; }
+    .close h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 18px; }
 
-    .reveal-delay-1 { transition-delay: 0.1s; }
-    .reveal-delay-2 { transition-delay: 0.2s; }
-    .reveal-delay-3 { transition-delay: 0.3s; }
+    footer { padding: 28px 0; border-top: 1px solid var(--border); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-copy, .footer-links a { color: var(--muted); font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
 
-    /* ===== RESPONSIVE ===== */
-    @media (max-width: 1024px) {
-      .services-grid {
-        grid-template-columns: 1fr;
-        max-width: 560px;
-        margin: 0 auto;
-      }
-      .trades-grid { grid-template-columns: 1fr 1fr; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 960px) {
+      .hero-grid, .offer-grid, .case-grid, .days { grid-template-columns: 1fr; }
+      .days::before { display: none; }
+      .phone { margin: 8px auto 0; }
+      .hero-sub { max-width: none; }
       .path-stage { grid-template-columns: minmax(0, 1fr) 210px; max-width: 720px; }
     }
 
     @media (max-width: 768px) {
       .nav-links { display: none; }
       .nav-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        right: 0;
+        display: flex; flex-direction: column;
+        position: absolute; top: 100%; left: 0; right: 0;
         background: rgba(248, 250, 252, 0.98);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        padding: 24px;
-        gap: 20px;
+        padding: 20px 24px 24px; gap: 16px;
         border-bottom: 1px solid var(--border);
       }
       .mobile-toggle { display: block; }
-
-      .logo { font-size: 1rem; }
-
       section { padding: 48px 0; }
-      .hero { padding: 100px 20px 36px; min-height: auto; }
-      .hero-sub { margin-bottom: 28px; }
-      .hero-actions { width: 100%; }
-      .hero-actions .btn { width: 100%; }
-      .cta-box { padding: 40px 20px; }
-      .service-card { padding: 28px 22px; }
-      .faq-item { padding: 22px 20px; }
-      .founding-band { padding: 28px 0; }
-      .section-header { margin-bottom: 24px; }
-      .trades { padding: 40px 0; }
-      .trades-grid { grid-template-columns: 1fr; }
-      .trade-card {
-        flex-direction: row;
-        align-items: flex-start;
-        gap: 14px;
-        padding: 18px 16px;
-      }
+      .hero { padding: 96px 0 36px; }
+      .hero-actions .btn, .path-cta, .close .btn { width: 100%; }
       .path { padding: 40px 0 44px; }
       .path .container { padding-left: 16px; padding-right: 16px; }
       .path-stage {
-        grid-template-columns: minmax(0, 1fr) minmax(132px, 146px);
+        grid-template-columns: minmax(0, 1fr) minmax(128px, 142px);
         grid-template-rows: repeat(5, 42px);
-        column-gap: 10px;
-        row-gap: 6px;
-        max-width: none;
-        padding-bottom: 36px;
+        column-gap: 10px; row-gap: 6px;
+        max-width: none; padding-bottom: 36px;
       }
-      .path-names {
-        grid-template-rows: repeat(5, 42px);
-        gap: 6px;
-      }
-      .path-names li { font-size: 0.8rem; letter-spacing: -0.03em; }
-      .path-drops {
-        grid-template-rows: repeat(4, 42px);
-        gap: 6px;
-      }
-      .path-drop { font-size: 0.75rem; gap: 6px; }
+      .path-names { grid-template-rows: repeat(5, 42px); gap: 6px; }
+      .path-names li { font-size: 0.78rem; }
+      .path-drops { grid-template-rows: repeat(4, 42px); gap: 6px; }
+      .path-drop { font-size: 0.72rem; gap: 5px; }
       .path-arrow { width: 16px; height: 9px; }
       .path-drop-follow { gap: 6px; padding-top: 10px; }
-      .path-aside {
-        font-size: 0.75rem;
-        line-height: 1.35;
-        padding: 8px 8px 8px 10px;
-      }
-      .path-cta { width: 100%; }
+      .path-aside { font-size: 0.72rem; padding: 8px; }
     }
 
-    /* ===== SELECTION ===== */
-    ::selection {
-      background: rgba(37, 99, 235, 0.22);
-      color: #1C1917;
-    }
+    ::selection { background: rgba(37, 99, 235, 0.22); color: #1C1917; }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav id="navbar">
     <div class="container">
       <a href="#" class="logo">
-        <div class="logo-icon">
+        <span class="logo-icon" aria-hidden="true">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-        </div>
+        </span>
         Blueprint AI Studio
       </a>
       <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
       <ul class="nav-links">
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#timeline">14 days</a></li>
         <li><a href="#faq">FAQ</a></li>
-        <li><a href="#STRIPE_LEAD_AUDIT" class="nav-cta">Get my Lead Audit</a></li>
+        <li><a href="#BOOK_CALL" class="nav-cta">Book a Discovery Call</a></li>
       </ul>
     </div>
   </nav>
 
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="hero-badge"><span class="hero-badge-text">Orange County <span data-bind="niche">HVAC, roofing, plumbing and garage door companies</span></span></div>
-      <h1>More booked <span data-bind="jobs">jobs</span> from the ads you're already paying for.</h1>
-      <p class="hero-sub">We find where your ads are losing you <span data-bind="jobs">jobs</span>: slow callbacks, missed calls, and a weak landing page.</p>
-      <div class="hero-actions">
-        <a href="#STRIPE_LEAD_AUDIT" class="btn btn-primary">Get my Lead Audit ($49)</a>
+  <header class="hero" id="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Orange County <span data-bind="niche">HVAC, roofing, plumbing and garage door companies</span></p>
+        <h1>More booked <span data-bind="jobs">jobs</span> for Orange County trades.</h1>
+        <p class="hero-sub">Faster replies and a clearer follow-up, so the calls you already get turn into estimates on the calendar.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#BOOK_CALL">Book a Discovery Call</a>
+        </div>
+      </div>
+      <div class="phone" role="img" aria-label="Example text thread: a missed call gets a reply and ends as a booked estimate.">
+        <div class="phone-top"><span>Office line</span><span class="phone-dot" aria-hidden="true"></span></div>
+        <div class="thread">
+          <div class="missed">Missed call · 4:12 pm</div>
+          <div class="msg out">Sorry we missed you. Want a time for an estimate?</div>
+          <div class="msg in">Tomorrow at 2 works.</div>
+          <div class="msg booked"><strong>Booked</strong>Tue 2:00 pm estimate. We'll text when we're on the way.</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="offers" id="offers">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Three ways to start</h2>
+        <p class="section-lead">Learn the work first. Train the office. Or have us build the system and run it.</p>
+      </div>
+      <div class="offer-grid">
+        <article class="offer reveal">
+          <div class="mini" aria-hidden="true">
+            <ol class="rank">
+              <li><b>1</b> Answer missed calls</li>
+              <li><b>2</b> Shorten quote follow-up</li>
+              <li><b>3</b> Ask for the review</li>
+            </ol>
+          </div>
+          <h3>AI Discovery</h3>
+          <p>We learn how your business runs today: calls, quotes, follow-ups, reviews. Then we show you where AI saves time and wins more <span data-bind="jobs">jobs</span>.</p>
+          <p class="fine">Includes your lead audit report.</p>
+          <p class="outcome"><span>Outcome</span>A clear, ranked plan of what to fix first.</p>
+          <a class="btn" href="#BOOK_CALL">Start with Discovery</a>
+        </article>
+
+        <article class="offer reveal">
+          <div class="mini" aria-hidden="true">
+            <div class="lesson">
+              <p>Practice on a real quote from this week.</p>
+              <div class="chips"><span>Quotes</span><span>Follow-ups</span><span>Reviews</span></div>
+            </div>
+          </div>
+          <h3>AI Training</h3>
+          <p>A hands-on session for the owner and office staff. You practice AI for quotes, follow-ups, and review replies on your own jobs.</p>
+          <p class="outcome"><span>Outcome</span>The office can draft those messages without waiting on you.</p>
+          <a class="btn" href="#BOOK_CALL">Plan a Training</a>
+        </article>
+
+        <article class="offer reveal">
+          <div class="mini" aria-hidden="true">
+            <div class="sys-row">
+              <div class="sys-card">Missed call <em>text sent</em></div>
+              <div class="sys-card">Tue 2:00 <em>booked</em></div>
+              <div class="sys-card">Review request <em>queued</em></div>
+            </div>
+          </div>
+          <h3>AI Systems</h3>
+          <p>Missed-call text-back, online booking, review requests and replies, and a website chatbot. We build it, then we run it with you.</p>
+          <p class="outcome"><span>Outcome</span>Missed calls get a next step, and reviews get asked for.</p>
+          <a class="btn" href="#BOOK_CALL">Talk about a System</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- TRADES -->
-  <section class="trades" id="trades" aria-labelledby="trades-title">
-    <div class="container">
-      <h2 class="trades-title" id="trades-title">Built for home service pros</h2>
-      <ul class="trades-grid">
-        <li class="trade-card reveal reveal-delay-1">
-          <span class="trade-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M14 14.76V5a2 2 0 0 0-4 0v9.76a4 4 0 1 0 4 0z"/><line x1="12" y1="9" x2="12" y2="13"/></svg>
-          </span>
-          <div>
-            <h3>HVAC</h3>
-            <p>Every missed call in a heat wave is a lost install.</p>
-            <p class="trade-system">Instant HVAC Quote System</p>
-          </div>
-        </li>
-        <li class="trade-card reveal reveal-delay-2">
-          <span class="trade-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M3 12 L12 4 L21 12"/><path d="M6 10.5V20h12v-9.5"/></svg>
-          </span>
-          <div>
-            <h3>Roofing</h3>
-            <p>Storm season leads, booked before your competitor calls back.</p>
-            <p class="trade-system">Free Roof Check System</p>
-          </div>
-        </li>
-        <li class="trade-card reveal reveal-delay-3">
-          <span class="trade-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>
-          </span>
-          <div>
-            <h3>Plumbing</h3>
-            <p>Emergency calls answered, even when you're under a sink.</p>
-            <p class="trade-system">Emergency Call System</p>
-          </div>
-        </li>
-        <li class="trade-card reveal">
-          <span class="trade-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 5h16v15H4z"/><line x1="4" y1="10" x2="20" y2="10"/><line x1="4" y1="15" x2="20" y2="15"/></svg>
-          </span>
-          <div>
-            <h3>Garage Door</h3>
-            <p>Same-day jobs from people searching right now.</p>
-            <p class="trade-system">Same-Day Booking System</p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- PATH -->
   <section class="path" id="path" aria-labelledby="path-title">
     <div class="container">
-      <div class="path-header reveal">
+      <div class="path-header">
         <h2 class="path-title" id="path-title">The path from ad to booked job</h2>
         <p class="path-lead">Leads drop off at every step. We find where, and fix it.</p>
       </div>
-      <div class="path-stage reveal">
+      <div class="path-stage">
         <div class="path-shape">
           <svg class="path-mark" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true">
             <polygon points="0,0 100,0 95,56 5,56" fill="#BFDBFE"/>
@@ -1198,128 +570,127 @@
           </li>
         </ul>
       </div>
-      <a class="btn btn-primary path-cta" href="#STRIPE_LEAD_AUDIT">Get my Lead Audit ($49)</a>
+      <a class="btn path-cta" href="#BOOK_CALL">Book a Discovery Call</a>
     </div>
   </section>
 
-  <!-- PRICING -->
-  <section class="services" id="offers">
+  <section id="timeline">
     <div class="container">
-      <div class="section-header offers-intro reveal">
-        <h2 class="section-title">We install a booked-jobs system in your business.</h2>
-        <p class="section-desc">One system per trade: a page that turns clicks into calls, missed-call text-back, follow-up, and tracking. We build it, then we run it.</p>
+      <div class="section-head">
+        <h2 class="section-title">Live in 14 days</h2>
+        <p class="section-lead">A short path from the first conversation to a system that can take a booking.</p>
       </div>
-      <div class="services-grid">
+      <ol class="days">
+        <li class="day">
+          <span class="day-mark">1</span>
+          <span class="when">Day 1</span>
+          <h3>Discovery</h3>
+          <p>We sit with how calls, quotes, follow-ups, and reviews work today.</p>
+        </li>
+        <li class="day">
+          <span class="day-mark">3</span>
+          <span class="when">Around day 3</span>
+          <h3>Fix plan</h3>
+          <p>You get a ranked list of what to change first.</p>
+        </li>
+        <li class="day">
+          <span class="day-mark">7</span>
+          <span class="when">Around day 7</span>
+          <h3>Build</h3>
+          <p>Text-back, booking, and review requests, if you want them built.</p>
+        </li>
+        <li class="day">
+          <span class="day-mark">14</span>
+          <span class="when">Day 14</span>
+          <h3>Live</h3>
+          <p>The system is up and can put a job on the calendar.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
 
-        <article class="service-card offer-card featured reveal reveal-delay-1">
-          <div class="service-badge">
-            <div class="service-badge-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
-            <span class="service-badge-name">Lead Audit</span>
-          </div>
-          <p class="offer-price">$49</p>
-          <ul class="offer-points">
-            <li>Ads, landing page, Google listing, and response time</li>
-            <li>A one-page list of where you're losing <span data-bind="jobs">jobs</span></li>
-          </ul>
-          <div class="offer-actions">
-            <a href="#SAMPLE_REPORT" class="link-secondary">See a sample report</a>
-            <a href="#STRIPE_LEAD_AUDIT" class="btn btn-primary">Get my Lead Audit</a>
+  <section class="cases" id="cases">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Local results</h2>
+        <p class="section-lead">Real numbers will go here after the first Orange County clients.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case">
+          <p class="case-kicker">Placeholder</p>
+          <p class="case-line">Case study coming soon: results from our first local clients.</p>
+          <div class="case-nums">
+            <div><strong>—</strong><span>Result coming soon</span></div>
+            <div><strong>—</strong><span>Result coming soon</span></div>
           </div>
         </article>
-
-        <article class="service-card offer-card reveal reveal-delay-2">
-          <div class="service-badge">
-            <div class="service-badge-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
-            <span class="service-badge-name">Build the System</span>
-          </div>
-          <p class="offer-price">$1,500 <span>one-time</span></p>
-          <h3 class="offer-headline">Every missed call gets a text back in under a minute.</h3>
-          <ul class="offer-points">
-            <li>Free check or instant price page</li>
-            <li>Missed-call text-back</li>
-            <li>Call and book buttons, reviews, and tracking</li>
-          </ul>
-          <div class="offer-actions">
-            <a href="#STRIPE_SETUP" class="btn btn-primary">Build my system</a>
+        <article class="case">
+          <p class="case-kicker">Placeholder</p>
+          <p class="case-line">Case study coming soon: results from our first local clients.</p>
+          <div class="case-nums">
+            <div><strong>—</strong><span>Result coming soon</span></div>
+            <div><strong>—</strong><span>Result coming soon</span></div>
           </div>
         </article>
-
-        <article class="service-card offer-card reveal reveal-delay-3">
-          <div class="service-badge">
-            <div class="service-badge-icon"><svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 14 21 6"/><polyline points="14 6 21 6 21 13"/></svg></div>
-            <span class="service-badge-name">Run the System</span>
-          </div>
-          <p class="offer-price">$750<span>/mo</span></p>
-          <h3 class="offer-headline">Your slow months, full.</h3>
-          <ul class="offer-points">
-            <li>Google listing, reviews, and small edits</li>
-            <li>Follow-up texts and emails</li>
-            <li>Monday report: leads, booked <span data-bind="jobs">jobs</span>, cost per booked <span data-bind="job">job</span>, response time, and revenue</li>
-          </ul>
-          <div class="offer-actions">
-            <a href="#STRIPE_GROWTH" class="btn btn-primary">Run my system</a>
+        <article class="case">
+          <p class="case-kicker">Placeholder</p>
+          <p class="case-line">Case study coming soon: results from our first local clients.</p>
+          <div class="case-nums">
+            <div><strong>—</strong><span>Result coming soon</span></div>
+            <div><strong>—</strong><span>Result coming soon</span></div>
           </div>
         </article>
-
       </div>
     </div>
   </section>
 
-  <!-- FOUNDING OFFER -->
-  <section class="founding" aria-label="Founding offer">
-    <div class="founding-band">
-      <div class="container">
-        <div class="reveal">
-          <h2 class="founding-title">Founding offer</h2>
-          <p class="founding-copy">Our first 3 clients get half off the system build ($750) in exchange for a testimonial and a short case study.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
   <section class="faq" id="faq">
     <div class="container">
-      <div class="section-header reveal">
+      <div class="section-head">
         <h2 class="section-title">Questions</h2>
+        <p class="trust">For Orange County HVAC, roofing, plumbing, and garage door companies.</p>
       </div>
       <div class="faq-list">
-        <article class="faq-item reveal">
-          <h3>Is this AI?</h3>
-          <p>There's automation behind it, but what you're paying for is more booked <span data-bind="jobs">jobs</span>, not AI.</p>
+        <article class="faq-item">
+          <h3>Do I need to know anything about AI?</h3>
+          <p>No. We start from how you already take calls, write quotes, and ask for reviews.</p>
         </article>
-        <article class="faq-item reveal">
-          <h3>Contracts?</h3>
-          <p>Run the System is month to month.</p>
+        <article class="faq-item">
+          <h3>Will this replace my current phone or booking system?</h3>
+          <p>No. Text-back and booking sit alongside the phone and tools you use now.</p>
         </article>
-        <article class="faq-item reveal">
-          <h3>Do I need to run ads?</h3>
-          <p>It works best if you already do.</p>
+        <article class="faq-item">
+          <h3>How fast is it live?</h3>
+          <p>Discovery is day 1. A system you ask us to build can be live and taking bookings by day 14.</p>
+        </article>
+        <article class="faq-item">
+          <h3>How much does it cost?</h3>
+          <p>It depends on what you need. Discovery tells us exactly that, and you get a clear quote before anything starts.</p>
+        </article>
+        <article class="faq-item">
+          <h3>Is there a contract?</h3>
+          <p>No long contract. We agree on the work before it starts. A system you ask us to run stays month to month.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section" id="cta">
+  <section class="close" id="book">
     <div class="container">
-      <div class="cta-box reveal">
-        <h2>Find out where your ads are losing <span data-bind="jobs">jobs</span>.</h2>
-        <a href="#STRIPE_LEAD_AUDIT" class="btn btn-primary">Get my Lead Audit</a>
-      </div>
+      <h2>See where <span data-bind="jobs">jobs</span> are slipping, then decide what to fix.</h2>
+      <a class="btn" href="#BOOK_CALL">Book a Discovery Call</a>
     </div>
   </section>
 
-  <!-- FOOTER -->
   <footer>
-    <div class="container">
-      <div class="footer-inner">
-        <span class="footer-copy">&copy; 2026 Blueprint AI Studio. All rights reserved.</span>
-        <ul class="footer-links">
-          <li><a href="#faq">FAQ</a></li>
-          <li><a href="#STRIPE_LEAD_AUDIT">Lead Audit</a></li>
-        </ul>
-      </div>
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Blueprint AI Studio.</span>
+      <ul class="footer-links">
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#timeline">14 days</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#BOOK_CALL">Book a call</a></li>
+      </ul>
     </div>
   </footer>
 
@@ -1332,38 +703,28 @@
         const key = el.getAttribute('data-bind');
         if (values[key] != null) el.textContent = values[key];
       });
-      document.title = "Blueprint AI Studio — More booked " + jobs + " from the ads you're already paying for.";
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) {
-        meta.setAttribute('content', "We find where your ads are losing you " + jobs + ": slow callbacks, missed calls, and a weak landing page. Built for Orange County " + NICHE.niche + ".");
-      }
     }
-
     applyNiche();
 
     const nav = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
       nav.classList.toggle('scrolled', window.scrollY > 40);
     });
-
-    document.querySelectorAll('.nav-links a').forEach(a => {
+    document.querySelectorAll('.nav-links a').forEach((a) => {
       a.addEventListener('click', () => {
         document.querySelector('.nav-links').classList.remove('open');
       });
     });
-
     const revealEls = document.querySelectorAll('.reveal');
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
-    revealEls.forEach(el => observer.observe(el));
+    }, { threshold: 0.15 });
+    revealEls.forEach((el) => observer.observe(el));
   </script>
-
 </body>
 </html>
