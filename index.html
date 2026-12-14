@@ -3,433 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blueprint AI Studio — More booked jobs for Orange County trades.</title>
+  <title>Blueprint AI Studio — AI that answers, books, and follows up.</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="theme-color" content="#4A6FA5">
-  <meta name="description" content="Booked jobs for Orange County HVAC, roofing, plumbing, and garage door companies. Discovery, training, and systems for calls, quotes, follow-ups, and reviews.">
+  <meta name="description" content="AI that answers, books, and follows up, built into Orange County service businesses. Home services, med spas, dentists, and clinics.">
 
   <!--
-    NICHE SWAP — edit only the NICHE const below. The page fills every
-    data-bind spot from it.
+    NICHE SWAP — edit only the NICHE const below.
 
-    Default: niche 'HVAC, roofing, plumbing and garage door companies', jobs 'jobs'.
-    Example: niche: 'HVAC companies', jobs: 'installs'
-
-    Singular copy uses NICHE.job when set, otherwise it drops a trailing "s".
-    The words inside each data-bind span are the no-JS fallback.
+    Default audience: Orange County service businesses
+    (home services, med spas, dentists, and clinics).
+    jobs is the noun used where the page talks about booked work.
   -->
   <script>
     const NICHE = {
-      niche: 'HVAC, roofing, plumbing and garage door companies',
-      jobs: 'jobs',
+      niche: 'home services, med spas, dentists, and clinics',
+      jobs: 'bookings',
     };
   </script>
 
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    :root {
-      --bg: #F8FAFC;
-      --card: #ffffff;
-      --text: #1C1917;
-      --muted: #475569;
-      --heading: #1E2A44;
-      --accent: #4A6FA5;
-      --accent-dark: #4A6FA5;
-      --accent-hover: #3B5B8A;
-      --tint: #EEF3F9;
-      --border: #E2E8F0;
-      --shadow: 0 10px 28px rgba(30, 42, 68, 0.07);
-      --radius: 18px;
-      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-    }
-
-    @font-face { font-family: 'Inter'; src: local('Inter'); }
-
-    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
-
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-
-    h1, h2, h3 { color: var(--heading); letter-spacing: -0.03em; }
-
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      padding: 14px 0;
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-    nav.scrolled {
-      background: rgba(248, 250, 252, 0.94);
-      backdrop-filter: blur(16px);
-      box-shadow: 0 1px 0 var(--border);
-    }
-    nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .logo {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 700; color: var(--heading); letter-spacing: -0.02em;
-    }
-    .logo-icon {
-      width: 32px; height: 32px; border-radius: 8px;
-      background: var(--accent-dark); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
-    .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-cta {
-      background: var(--accent-dark); color: #fff !important;
-      padding: 8px 16px; border-radius: 8px; font-weight: 600;
-    }
-    .nav-cta:hover { background: var(--accent-hover); }
-    .mobile-toggle {
-      display: none; background: none; border: none;
-      color: var(--heading); font-size: 1.5rem; cursor: pointer;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      padding: 12px 22px; border-radius: 12px;
-      background: var(--accent-dark); color: #fff;
-      font-weight: 600; font-size: 0.95rem; font-family: inherit;
-      border: none; cursor: pointer;
-      transition: background 0.2s, transform 0.2s;
-    }
-    .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-
-    section { padding: 64px 0; position: relative; }
-
-    .section-title {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      font-weight: 700; line-height: 1.15; margin-bottom: 8px;
-    }
-    .section-lead {
-      color: var(--muted); max-width: 560px; margin: 0 auto; font-size: 1.05rem;
-    }
-    .section-head { text-align: center; margin-bottom: 32px; }
-
-    /* HERO */
-    .hero { padding: 112px 0 56px; }
-    .hero-grid {
-      display: grid; grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px; align-items: center;
-    }
-    .eyebrow {
-      display: inline-block;
-      max-width: 100%;
-      background: var(--tint); color: var(--accent-dark);
-      border: 1px solid rgba(74, 111, 165, 0.18);
-      border-radius: 16px; padding: 6px 12px;
-      font-size: 0.8rem; font-weight: 600; line-height: 1.4; margin-bottom: 18px;
-    }
-    .eyebrow::before {
-      content: '';
-      display: inline-block;
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent);
-      margin-right: 8px;
-      vertical-align: 1px;
-    }
-    .hero h1 {
-      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
-      font-weight: 800; line-height: 1.08; margin-bottom: 14px;
-    }
-    .hero-sub { color: var(--muted); font-size: 1.08rem; max-width: 460px; margin-bottom: 24px; }
-
-    .phone {
-      width: min(280px, 100%);
-      margin-left: auto;
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      padding: 14px 14px 18px;
-    }
-    .phone-top {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.72rem; font-weight: 700; color: var(--heading);
-      padding: 4px 6px 12px;
-    }
-    .phone-dot { width: 8px; height: 8px; border-radius: 50%; background: #22C55E; }
-    .thread { display: flex; flex-direction: column; gap: 8px; }
-    .msg {
-      max-width: 88%;
-      padding: 8px 10px;
-      border-radius: 14px;
-      font-size: 0.78rem;
-      line-height: 1.35;
-    }
-    .msg.in { background: #F1F5F9; color: var(--heading); align-self: flex-start; border-bottom-left-radius: 4px; }
-    .msg.out { background: var(--accent-dark); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-    .msg.booked { background: var(--tint); color: var(--heading); border: 1px solid rgba(74, 111, 165, 0.25); align-self: stretch; max-width: 100%; }
-    .msg strong { display: block; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 2px; color: var(--accent-dark); }
-    .missed {
-      display: flex; align-items: center; gap: 8px;
-      background: #FEF2F2; color: #991B1B;
-      border-radius: 12px; padding: 8px 10px; font-size: 0.75rem; font-weight: 600;
-    }
-
-    /* OFFERS */
-    .offers { background: #fff; }
-    .offer-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-    }
-    .offer {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 18px 18px 22px;
-      display: flex; flex-direction: column; gap: 12px;
-    }
-    .offer h3 { font-size: 1.2rem; font-weight: 700; }
-    .offer p { color: var(--muted); font-size: 0.95rem; }
-    .fine { font-size: 0.78rem !important; color: var(--muted); }
-    .outcome {
-      margin-top: auto;
-      background: var(--tint);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: var(--heading) !important;
-      font-size: 0.9rem !important;
-    }
-    .outcome span {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-dark);
-      margin-bottom: 4px;
-    }
-    .offer .btn { width: 100%; }
-
-    .mini {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      min-height: 112px;
-    }
-    .rank { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .rank li {
-      display: flex; align-items: center; gap: 8px;
-      background: #fff; border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 8px; font-size: 0.75rem; font-weight: 600; color: var(--heading);
-    }
-    .rank b {
-      width: 18px; height: 18px; border-radius: 50%;
-      background: var(--accent-dark); color: #fff;
-      display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.68rem; flex-shrink: 0;
-    }
-    .lesson {
-      background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 8px;
-    }
-    .lesson p { font-size: 0.75rem; color: var(--heading); margin: 0 0 6px; }
-    .chips { display: flex; flex-wrap: wrap; gap: 4px; }
-    .chips span {
-      background: var(--tint); color: var(--accent-dark);
-      border-radius: 999px; padding: 2px 8px; font-size: 0.68rem; font-weight: 700;
-    }
-    .sys-row { display: flex; flex-direction: column; gap: 6px; }
-    .sys-card {
-      background: #fff; border: 1px solid var(--border); border-radius: 8px;
-      padding: 7px 8px; font-size: 0.72rem; color: var(--heading);
-    }
-    .sys-card em { font-style: normal; color: var(--accent); font-weight: 700; }
-
-    /* PATH */
-    .path { background: var(--tint); padding: 48px 0 56px; }
-    .path-header { text-align: center; margin-bottom: 28px; }
-    .path-title {
-      font-size: clamp(1.35rem, 2.6vw, 1.75rem);
-      font-weight: 700; line-height: 1.2; margin-bottom: 8px;
-    }
-    .path-lead { color: var(--muted); max-width: 640px; margin: 0 auto; }
-    .path-stage {
-      display: grid;
-      grid-template-columns: minmax(0, 520px) minmax(180px, 250px);
-      grid-template-rows: repeat(5, 56px);
-      column-gap: 22px; row-gap: 8px;
-      justify-content: center;
-      max-width: 800px;
-      margin: 8px auto 0;
-      padding-bottom: 20px;
-    }
-    .path-shape { grid-column: 1; grid-row: 1 / -1; position: relative; }
-    .path-mark { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .path-names {
-      list-style: none; position: relative; z-index: 1; height: 100%;
-      margin: 0; padding: 0;
-      display: grid; grid-template-rows: repeat(5, 56px); gap: 8px;
-    }
-    .path-names li {
-      display: flex; align-items: center; justify-content: center;
-      font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em;
-      color: var(--heading); line-height: 1;
-    }
-    .path-names li:nth-child(4),
-    .path-names li:nth-child(5) { color: #fff; }
-    .path-drops {
-      grid-column: 2; grid-row: 1 / span 4;
-      list-style: none; margin: 0; padding: 0;
-      display: grid; grid-template-rows: repeat(4, 56px); gap: 8px; min-width: 0;
-    }
-    .path-drop {
-      display: flex; align-items: center; gap: 8px;
-      font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em;
-      color: var(--heading); line-height: 1.2;
-    }
-    .path-arrow { width: 22px; height: 12px; flex-shrink: 0; }
-    .path-drop-follow {
-      flex-direction: column; align-items: stretch; justify-content: flex-start;
-      gap: 8px; padding-top: 16px;
-    }
-    .path-drop-line { display: flex; align-items: center; gap: 8px; }
-    .path-aside {
-      position: relative; margin: 0; padding: 10px 12px;
-      font-size: 0.82rem; font-weight: 500; line-height: 1.4; color: var(--muted);
-      background: #fff; border: 1px solid rgba(74, 111, 165, 0.28);
-      box-shadow: var(--shadow); border-radius: 12px;
-    }
-    .path-aside::before {
-      content: ''; position: absolute; left: -6px; top: 12px;
-      width: 10px; height: 10px; background: #fff;
-      border-left: 1px solid rgba(74, 111, 165, 0.28);
-      border-bottom: 1px solid rgba(74, 111, 165, 0.28);
-      transform: rotate(45deg);
-    }
-    .path-cta { display: flex; width: fit-content; margin: 8px auto 0; }
-
-    /* TIMELINE */
-    .days {
-      list-style: none;
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
-      position: relative;
-    }
-    .days::before {
-      content: '';
-      position: absolute; top: 36px; left: 8%; right: 8%;
-      height: 2px; background: #C9D6E8;
-    }
-    .day {
-      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 18px 16px 20px; box-shadow: var(--shadow); position: relative;
-    }
-    .day-mark {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: var(--accent-dark); color: #fff;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 0.72rem; font-weight: 700; margin-bottom: 12px;
-      position: relative; z-index: 1;
-    }
-    .day h3 { font-size: 1.05rem; margin-bottom: 6px; }
-    .day p { color: var(--muted); font-size: 0.9rem; }
-    .when {
-      display: block; font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 4px;
-    }
-
-    /* CASES */
-    .cases { background: var(--bg); }
-    .case-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .case {
-      background: #fff; border: 1px dashed rgba(74, 111, 165, 0.45);
-      border-radius: var(--radius); padding: 20px;
-      display: flex; flex-direction: column; gap: 16px; min-height: 210px;
-    }
-    .case-kicker {
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
-      text-transform: uppercase; color: var(--accent-dark);
-    }
-    .case-line { color: var(--heading); font-weight: 600; font-size: 1rem; }
-    .case-nums { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: auto; }
-    .case-nums div {
-      background: var(--bg); border-radius: 12px; padding: 10px;
-    }
-    .case-nums strong {
-      display: block; font-size: 1.35rem; color: var(--border); letter-spacing: -0.03em;
-    }
-    .case-nums span { font-size: 0.75rem; color: var(--muted); }
-
-    /* FAQ */
-    .faq { background: #fff; }
-    .faq-list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .faq-item {
-      border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .faq-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
-    .faq-item p { color: var(--muted); font-size: 0.95rem; }
-    .trust {
-      text-align: center; color: var(--muted); font-size: 0.9rem; margin-bottom: 22px;
-    }
-
-    /* CLOSE */
-    .close { background: var(--tint); text-align: center; }
-    .close h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 18px; }
-
-    footer { padding: 28px 0; border-top: 1px solid var(--border); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .footer-copy, .footer-links a { color: var(--muted); font-size: 0.85rem; }
-    .footer-links { display: flex; gap: 20px; list-style: none; }
-
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    @media (max-width: 960px) {
-      .hero-grid, .offer-grid, .case-grid, .days { grid-template-columns: 1fr; }
-      .days::before { display: none; }
-      .phone { margin: 8px auto 0; }
-      .hero-sub { max-width: none; }
-      .path-stage { grid-template-columns: minmax(0, 1fr) 210px; max-width: 720px; }
-    }
-
-    @media (max-width: 768px) {
-      .nav-links { display: none; }
-      .nav-links.open {
-        display: flex; flex-direction: column;
-        position: absolute; top: 100%; left: 0; right: 0;
-        background: rgba(248, 250, 252, 0.98);
-        padding: 20px 24px 24px; gap: 16px;
-        border-bottom: 1px solid var(--border);
-      }
-      .mobile-toggle { display: block; }
-      section { padding: 48px 0; }
-      .hero { padding: 96px 0 36px; }
-      .hero-actions .btn, .path-cta, .close .btn { width: 100%; }
-      .path { padding: 40px 0 44px; }
-      .path .container { padding-left: 16px; padding-right: 16px; }
-      .path-stage {
-        grid-template-columns: minmax(0, 1fr) minmax(128px, 142px);
-        grid-template-rows: repeat(5, 42px);
-        column-gap: 10px; row-gap: 6px;
-        max-width: none; padding-bottom: 36px;
-      }
-      .path-names { grid-template-rows: repeat(5, 42px); gap: 6px; }
-      .path-names li { font-size: 0.78rem; }
-      .path-drops { grid-template-rows: repeat(4, 42px); gap: 6px; }
-      .path-drop { font-size: 0.72rem; gap: 5px; }
-      .path-arrow { width: 16px; height: 9px; }
-      .path-drop-follow { gap: 6px; padding-top: 10px; }
-      .path-aside { font-size: 0.72rem; padding: 8px; }
-    }
-
-    ::selection { background: rgba(74, 111, 165, 0.22); color: #1C1917; }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
@@ -443,7 +38,9 @@
       </a>
       <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
       <ul class="nav-links">
-        <li><a href="#offers">Offers</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="#work">How we work</a></li>
         <li><a href="#timeline">14 days</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#BOOK_CALL" class="nav-cta">Book a Discovery Call</a></li>
@@ -451,126 +48,146 @@
     </div>
   </nav>
 
-  <header class="hero" id="hero">
+  <header class="hero">
     <div class="container hero-grid">
       <div>
-        <p class="eyebrow">Orange County <span data-bind="niche">HVAC, roofing, plumbing and garage door companies</span></p>
-        <h1>More booked <span data-bind="jobs">jobs</span> for Orange County trades.</h1>
-        <p class="hero-sub">Faster replies and a clearer follow-up, so the calls you already get turn into estimates on the calendar.</p>
+        <p class="eyebrow">Orange County <span data-bind="niche">home services, med spas, dentists, and clinics</span></p>
+        <h1>AI that answers, books, and follows up, built into your business.</h1>
+        <p class="hero-sub">We put replies, booking, and follow-up into the phone and tools your front desk already uses.</p>
         <div class="hero-actions">
           <a class="btn" href="#BOOK_CALL">Book a Discovery Call</a>
         </div>
       </div>
-      <div class="phone" role="img" aria-label="Example text thread: a missed call gets a reply and ends as a booked estimate.">
-        <div class="phone-top"><span>Office line</span><span class="phone-dot" aria-hidden="true"></span></div>
-        <div class="thread">
-          <div class="missed">Missed call · 4:12 pm</div>
-          <div class="msg out">Sorry we missed you. Want a time for an estimate?</div>
-          <div class="msg in">Tomorrow at 2 works.</div>
-          <div class="msg booked"><strong>Booked</strong>Tue 2:00 pm estimate. We'll text when we're on the way.</div>
-        </div>
-      </div>
+      <ul class="tile-grid">
+        <li class="tile">
+          <p class="tile-ui">Missed call · <b>text sent</b></p>
+          <h2>Phone answering</h2>
+        </li>
+        <li class="tile">
+          <p class="tile-ui">Tue 2:00 · <b>booked</b></p>
+          <h2>Online booking</h2>
+        </li>
+        <li class="tile">
+          <p class="tile-ui">Quote sent · <b>nudge queued</b></p>
+          <h2>Follow-ups</h2>
+        </li>
+        <li class="tile">
+          <p class="tile-ui">New review · <b>reply drafted</b></p>
+          <h2>Review replies</h2>
+        </li>
+        <li class="tile tile-wide">
+          <p class="tile-ui">Job notes · <b>estimate draft</b></p>
+          <h2>Quotes and estimates</h2>
+        </li>
+      </ul>
     </div>
   </header>
 
-  <section class="offers" id="offers">
+  <section class="systems" id="systems">
     <div class="container">
       <div class="section-head">
-        <h2 class="section-title">Three ways to start</h2>
-        <p class="section-lead">Learn the work first. Train the office. Or have us build the system and run it.</p>
+        <h2 class="section-title">Systems we build</h2>
+        <p class="section-lead">The work sits in your current phone, website, and office routine. Each piece has one job.</p>
+      </div>
+      <div class="build-grid">
+        <article class="build">
+          <h3>Missed-call text-back</h3>
+          <p class="outcome"><span>Outcome</span>A missed call gets a text and a way to book.</p>
+        </article>
+        <article class="build">
+          <h3>Online booking</h3>
+          <p class="outcome"><span>Outcome</span>People choose a time without a phone tag.</p>
+        </article>
+        <article class="build">
+          <h3>Follow-ups</h3>
+          <p class="outcome"><span>Outcome</span>Open quotes and no-shows get a next message.</p>
+        </article>
+        <article class="build">
+          <h3>Review requests and replies</h3>
+          <p class="outcome"><span>Outcome</span>Finished visits get an ask, and new reviews get a reply.</p>
+        </article>
+        <article class="build">
+          <h3>Quotes and estimates</h3>
+          <p class="outcome"><span>Outcome</span>Job notes become a draft the office can send.</p>
+        </article>
+        <article class="build">
+          <h3>Website chat</h3>
+          <p class="outcome"><span>Outcome</span>After-hours questions get an answer and a booking link.</p>
+        </article>
+      </div>
+      <p class="section-action"><a class="btn" href="#BOOK_CALL">Talk about a System</a></p>
+    </div>
+  </section>
+
+  <section class="who" id="who">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Who we work with</h2>
+        <p class="section-lead">Orange County service businesses. Pick yours to see what we'd build first.</p>
+      </div>
+      <div class="who-row">
+        <a href="industries.html#home-services">Home services</a>
+        <a href="industries.html#med-spas">Med spas</a>
+        <a href="industries.html#dental">Dental and clinics</a>
+        <a href="industries.html#auto">Auto repair</a>
+        <a href="industries.html#property">Real estate</a>
+        <a href="industries.html#salons">Salons and fitness</a>
+        <a href="industries.html#professional">Professional services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="onramp" id="start">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Before the build</h2>
+        <p class="section-lead">Discovery and Training come first if you want a plan, or the office trained, before anything is built.</p>
       </div>
       <div class="offer-grid">
-        <article class="offer reveal">
-          <div class="mini" aria-hidden="true">
-            <ol class="rank">
-              <li><b>1</b> Answer missed calls</li>
-              <li><b>2</b> Shorten quote follow-up</li>
-              <li><b>3</b> Ask for the review</li>
-            </ol>
-          </div>
-          <h3>AI Discovery</h3>
-          <p>We learn how your business runs today: calls, quotes, follow-ups, reviews. Then we show you where AI saves time and wins more <span data-bind="jobs">jobs</span>.</p>
-          <p class="fine">Includes your lead audit report.</p>
+        <article class="offer">
+          <h3>Discovery</h3>
+          <p>We learn how your business runs today: calls, quotes, follow-ups, reviews. Then we show you where AI saves time and wins more <span data-bind="jobs">bookings</span>.</p>
           <p class="outcome"><span>Outcome</span>A clear, ranked plan of what to fix first.</p>
           <a class="btn" href="#BOOK_CALL">Start with Discovery</a>
         </article>
-
-        <article class="offer reveal">
-          <div class="mini" aria-hidden="true">
-            <div class="lesson">
-              <p>Practice on a real quote from this week.</p>
-              <div class="chips"><span>Quotes</span><span>Follow-ups</span><span>Reviews</span></div>
-            </div>
-          </div>
-          <h3>AI Training</h3>
-          <p>A hands-on session for the owner and office staff. You practice AI for quotes, follow-ups, and review replies on your own jobs.</p>
+        <article class="offer">
+          <h3>Training</h3>
+          <p>A hands-on session for the owner and office staff. You practice AI for quotes, follow-ups, and review replies on your own work.</p>
           <p class="outcome"><span>Outcome</span>The office can draft those messages without waiting on you.</p>
           <a class="btn" href="#BOOK_CALL">Plan a Training</a>
-        </article>
-
-        <article class="offer reveal">
-          <div class="mini" aria-hidden="true">
-            <div class="sys-row">
-              <div class="sys-card">Missed call <em>text sent</em></div>
-              <div class="sys-card">Tue 2:00 <em>booked</em></div>
-              <div class="sys-card">Review request <em>queued</em></div>
-            </div>
-          </div>
-          <h3>AI Systems</h3>
-          <p>Missed-call text-back, online booking, review requests and replies, and a website chatbot. We build it, then we run it with you.</p>
-          <p class="outcome"><span>Outcome</span>Missed calls get a next step, and reviews get asked for.</p>
-          <a class="btn" href="#BOOK_CALL">Talk about a System</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="path" id="path" aria-labelledby="path-title">
+  <section id="work">
     <div class="container">
-      <div class="path-header">
-        <h2 class="path-title" id="path-title">The path from ad to booked job</h2>
-        <p class="path-lead">Leads drop off at every step. We find where, and fix it.</p>
+      <div class="section-head">
+        <h2 class="section-title">How we work with you</h2>
+        <p class="section-lead">Four steps. Support stays on after the build if you want someone to keep it current.</p>
       </div>
-      <div class="path-stage">
-        <div class="path-shape">
-          <svg class="path-mark" viewBox="0 0 100 312" preserveAspectRatio="none" aria-hidden="true">
-            <polygon points="0,0 100,0 95,56 5,56" fill="#C9D6E8"/>
-            <polygon points="8,64 92,64 88,120 12,120" fill="#A6B7D0"/>
-            <polygon points="15,128 85,128 82,184 18,184" fill="#8298B9"/>
-            <polygon points="16,192 84,192 81,248 19,248" fill="#57749D"/>
-            <polygon points="21,256 79,256 77,312 23,312" fill="#3B5B8A"/>
-          </svg>
-          <ul class="path-names">
-            <li>Ad</li>
-            <li>Offer</li>
-            <li>Page</li>
-            <li>Follow-up</li>
-            <li>Booked Job</li>
-          </ul>
-        </div>
-        <ul class="path-drops">
-          <li class="path-drop">
-            <svg class="path-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h22M17 2l8 5-8 5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Wrong audience
-          </li>
-          <li class="path-drop">
-            <svg class="path-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h22M17 2l8 5-8 5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Weak offer
-          </li>
-          <li class="path-drop">
-            <svg class="path-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h22M17 2l8 5-8 5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            Confusing page
-          </li>
-          <li class="path-drop path-drop-follow">
-            <span class="path-drop-line">
-              <svg class="path-arrow" viewBox="0 0 28 14" aria-hidden="true"><path d="M1 7h22M17 2l8 5-8 5" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Slow reply
-            </span>
-            <p class="path-aside">Reply within an hour and you're up to 7x more likely to win the job.</p>
-          </li>
-        </ul>
-      </div>
-      <a class="btn path-cta" href="#BOOK_CALL">Book a Discovery Call</a>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">1</span>
+          <h3>Plan</h3>
+          <p>We map calls, booking, follow-up, and reviews, then rank what to build first.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">2</span>
+          <h3>Build</h3>
+          <p>We put text-back, booking, follow-ups, and review replies into the tools you already use.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">3</span>
+          <h3>Train</h3>
+          <p>The owner and office practice on real quotes, follow-ups, and review replies.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">4</span>
+          <h3>Support</h3>
+          <p>We stay available to adjust the system as the day-to-day work changes.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
@@ -578,32 +195,32 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Live in 14 days</h2>
-        <p class="section-lead">A short path from the first conversation to a system that can take a booking.</p>
+        <p class="section-lead">From the first conversation to a system that can take a booking.</p>
       </div>
       <ol class="days">
         <li class="day">
           <span class="day-mark">1</span>
           <span class="when">Day 1</span>
           <h3>Discovery</h3>
-          <p>We sit with how calls, quotes, follow-ups, and reviews work today.</p>
+          <p>We learn how the front desk handles calls, booking, and follow-up.</p>
         </li>
         <li class="day">
           <span class="day-mark">3</span>
           <span class="when">Around day 3</span>
           <h3>Fix plan</h3>
-          <p>You get a ranked list of what to change first.</p>
+          <p>You get a ranked list of what to build first.</p>
         </li>
         <li class="day">
           <span class="day-mark">7</span>
           <span class="when">Around day 7</span>
           <h3>Build</h3>
-          <p>Text-back, booking, and review requests, if you want them built.</p>
+          <p>Text-back, booking, and follow-ups, if you want them built.</p>
         </li>
         <li class="day">
           <span class="day-mark">14</span>
           <span class="when">Day 14</span>
           <h3>Live</h3>
-          <p>The system is up and can put a job on the calendar.</p>
+          <p>The pieces you chose are in use and can take a booking.</p>
         </li>
       </ol>
     </div>
@@ -648,20 +265,20 @@
     <div class="container">
       <div class="section-head">
         <h2 class="section-title">Questions</h2>
-        <p class="trust">For Orange County HVAC, roofing, plumbing, and garage door companies.</p>
+        <p class="trust">For Orange County service businesses: home services, med spas, dentists, and clinics.</p>
       </div>
       <div class="faq-list">
         <article class="faq-item">
           <h3>Do I need to know anything about AI?</h3>
-          <p>No. We start from how you already take calls, write quotes, and ask for reviews.</p>
+          <p>No. We start from how you already take calls, book people, and follow up.</p>
         </article>
         <article class="faq-item">
           <h3>Will this replace my current phone or booking system?</h3>
-          <p>No. Text-back and booking sit alongside the phone and tools you use now.</p>
+          <p>No. We build into the phone and booking tools you use now.</p>
         </article>
         <article class="faq-item">
           <h3>How fast is it live?</h3>
-          <p>Discovery is day 1. A system you ask us to build can be live and taking bookings by day 14.</p>
+          <p>Discovery is day 1. A system you ask us to build can be taking bookings by day 14.</p>
         </article>
         <article class="faq-item">
           <h3>How much does it cost?</h3>
@@ -669,15 +286,15 @@
         </article>
         <article class="faq-item">
           <h3>Is there a contract?</h3>
-          <p>No long contract. We agree on the work before it starts. A system you ask us to run stays month to month.</p>
+          <p>No long contract. We agree on the work before it starts. Support, if you want it, stays month to month.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="close" id="book">
+  <section class="close">
     <div class="container">
-      <h2>See where <span data-bind="jobs">jobs</span> are slipping, then decide what to fix.</h2>
+      <h2>See what to build first, then decide.</h2>
       <a class="btn" href="#BOOK_CALL">Book a Discovery Call</a>
     </div>
   </section>
@@ -686,7 +303,9 @@
     <div class="container footer-inner">
       <span class="footer-copy">&copy; 2026 Blueprint AI Studio.</span>
       <ul class="footer-links">
-        <li><a href="#offers">Offers</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="#work">How we work</a></li>
         <li><a href="#timeline">14 days</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#BOOK_CALL">Book a call</a></li>
@@ -697,8 +316,7 @@
   <script>
     function applyNiche() {
       const jobs = NICHE.jobs;
-      const job = NICHE.job || (jobs.endsWith('s') ? jobs.slice(0, -1) : jobs);
-      const values = { niche: NICHE.niche, jobs: jobs, job: job };
+      const values = { niche: NICHE.niche, jobs: jobs };
       document.querySelectorAll('[data-bind]').forEach((el) => {
         const key = el.getAttribute('data-bind');
         if (values[key] != null) el.textContent = values[key];
