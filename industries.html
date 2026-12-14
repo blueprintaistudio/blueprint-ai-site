@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blueprint AI Studio — Industries</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#4A6FA5">
+  <meta name="description" content="AI work shaped by how your business runs. Orange County service businesses: home services, med spas, dental, auto, property, salons, and professional offices.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </span>
+        Blueprint AI Studio
+      </a>
+      <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('open')" aria-label="Toggle menu">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html#systems">Systems</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="index.html#work">How we work</a></li>
+        <li><a href="index.html#timeline">14 days</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="#BOOK_CALL" class="nav-cta">Book a Discovery Call</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="industries">
+    <div class="container">
+      <h1>AI work shaped by how your business runs.</h1>
+      <p class="section-lead">We work with Orange County service businesses. Pick yours to see what we'd build first.</p>
+      <div class="industry-grid">
+        <article class="industry" id="home-services">
+          <h2>Home Services</h2>
+          <p class="kind">HVAC, plumbing, roofing, garage doors</p>
+          <p>Missed-call text-back, booking, quote follow-ups, and review replies.</p>
+        </article>
+        <article class="industry" id="med-spas">
+          <h2>Med Spas &amp; Aesthetics</h2>
+          <p>Consult booking, reminders and no-show follow-up, rebooking, and review requests.</p>
+        </article>
+        <article class="industry" id="dental">
+          <h2>Dental &amp; Clinics</h2>
+          <p>New-patient intake, appointment reminders, recall messages, and insurance FAQ answers.</p>
+        </article>
+        <article class="industry" id="auto">
+          <h2>Auto Repair &amp; Detailing</h2>
+          <p>Estimate follow-ups, ready-for-pickup texts, booking, and reviews.</p>
+        </article>
+        <article class="industry" id="property">
+          <h2>Real Estate &amp; Property Management</h2>
+          <p>Lead replies, showing scheduling, tenant requests, and listing drafts.</p>
+        </article>
+        <article class="industry" id="salons">
+          <h2>Salons, Fitness &amp; Wellness</h2>
+          <p>Class and appointment booking, reminders, and win-back messages.</p>
+        </article>
+        <article class="industry" id="professional">
+          <h2>Professional Services</h2>
+          <p class="kind">Law, accounting, insurance</p>
+          <p>Client intake, document collection, and proposal drafts.</p>
+        </article>
+      </div>
+
+      <div class="small-firm" id="BOOK_CALL">
+        <h2>Small team?</h2>
+        <p>We can set up ChatGPT or Claude for your staff in 30 days, with training and automations for your repeat work.</p>
+        <p class="ask">Tell us where your hours go and we'll tell you what we'd try first.</p>
+        <a class="btn" href="#BOOK_CALL">Book a Discovery Call</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span class="footer-copy">&copy; 2026 Blueprint AI Studio.</span>
+      <ul class="footer-links">
+        <li><a href="index.html#systems">Systems</a></li>
+        <li><a href="industries.html">Industries</a></li>
+        <li><a href="index.html#work">How we work</a></li>
+        <li><a href="index.html#timeline">14 days</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="#BOOK_CALL">Book a call</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+    document.querySelectorAll('.nav-links a').forEach((a) => {
+      a.addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
